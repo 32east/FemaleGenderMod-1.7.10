@@ -3,10 +3,12 @@
 
 name: Release latest starter and migration packages
 
+# These ZIPs are for the starter template, separate from the tagged mod release.
 on:
-  push:
-    branches: [ master, main ]
-    tags: [ '*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   zip-and-release-packages:
@@ -67,7 +69,7 @@ jobs:
 
       - name: Update latest tag
         uses: "marvinpinto/action-automatic-releases@latest"
-        if: ${{ (github.ref == 'master' || github.ref == 'main') }}
+        if: ${{ (github.ref_name == 'master' || github.ref_name == 'main') }}
         with:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"
           automatic_release_tag: "latest-packages"
@@ -76,7 +78,7 @@ jobs:
           files: packages/*
 
       - name: Release named version
-        if: ${{ !(github.ref == 'master' || github.ref == 'main') }}
+        if: ${{ !(github.ref_name == 'master' || github.ref_name == 'main') }}
         uses: "marvinpinto/action-automatic-releases@latest"
         with:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"
