@@ -456,6 +456,22 @@ public class GenderLayer {
      */
     private static void renderGlint(Minecraft mc, ModelBox box, float animationTime) {
         mc.getTextureManager().bindTexture(ITEM_GLINT);
+        try {
+            AngelicaArmorGlint.render(() -> drawGlint(box, animationTime));
+        } finally {
+            GL11.glMatrixMode(GL11.GL_TEXTURE);
+            GL11.glLoadIdentity();
+            GL11.glMatrixMode(GL11.GL_MODELVIEW);
+            GL11.glColor4f(1F, 1F, 1F, 1F);
+            GL11.glDepthMask(true);
+            GL11.glEnable(GL11.GL_LIGHTING);
+            GL11.glDisable(GL11.GL_BLEND);
+            GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+            GL11.glDepthFunc(GL11.GL_LEQUAL);
+        }
+    }
+
+    private static void drawGlint(ModelBox box, float animationTime) {
         GL11.glEnable(GL11.GL_BLEND);
         GL11.glDepthFunc(GL11.GL_EQUAL);
         GL11.glDepthMask(false);
@@ -472,15 +488,6 @@ public class GenderLayer {
             GL11.glMatrixMode(GL11.GL_MODELVIEW);
             renderBox(box);
         }
-        GL11.glMatrixMode(GL11.GL_TEXTURE);
-        GL11.glLoadIdentity();
-        GL11.glMatrixMode(GL11.GL_MODELVIEW);
-        GL11.glColor4f(1F, 1F, 1F, 1F);
-        GL11.glDepthMask(true);
-        GL11.glEnable(GL11.GL_LIGHTING);
-        GL11.glDisable(GL11.GL_BLEND);
-        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-        GL11.glDepthFunc(GL11.GL_LEQUAL);
     }
 
     /**

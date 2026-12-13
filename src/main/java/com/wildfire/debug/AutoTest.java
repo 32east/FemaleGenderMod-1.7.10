@@ -230,6 +230,10 @@ public class AutoTest {
                         setShape(mc, BreastShape.MERGED);
                     } else if (armorShot == 2) {
                         shot(mc, "06c-female-armor-merged");
+                        enchantChestplate(mc);
+                    } else if (armorShot == 3) {
+                        shot(mc, "06e-female-armor-merged-enchanted");
+                        giveChestplate(mc, net.minecraft.init.Items.iron_chestplate);
                         setShape(mc, BreastShape.ROUND);
                     } else {
                         shot(mc, "06d-female-armor-round");
