@@ -46,9 +46,9 @@ tightness)` or a full `IGenderArmor`.
 ## Building
 
 The GTNH Gradle plugin needs a **Java 25** JVM to run, and the RetroFuturaGradle source
-transformer needs an **Azul Zulu 21** toolchain. `build.sh` points `JAVA_HOME` at a local JDK 25;
-override it with `FGM_JDK25`, and set the Zulu path in `org.gradle.java.installations.paths` in
-`gradle.properties` if yours lives elsewhere.
+transformer needs an **Azul Zulu 21** toolchain. Set `FGM_JDK25` to override the default JDK 25
+path used by `build.sh`. If Gradle cannot find your Zulu 21 installation, set
+`FGM_ZULU21_HOME` to its path.
 
 ```bash
 ./build.sh build
